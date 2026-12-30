@@ -1,22 +1,65 @@
-/* ==========================================================
-   1. THEME TOGGLE (light/dark, remembered in localStorage)
-   ========================================================== */
+/* 1. THEME TOGGLE (remembered in localStorage) */
 const root = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
 
-function applyTheme(theme) {
+function applyTheme(theme, animate) {
+  if (animate) {
+    root.classList.add("theme-fade");
+    setTimeout(() => root.classList.remove("theme-fade"), 450);
+  }
   root.dataset.theme = theme;
-  themeToggle.setAttribute(
-    "aria-label",
-    theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-  );
+  const dark = theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#121117" : "#FFFFFF");
 }
-applyTheme(root.dataset.theme);
+applyTheme(root.dataset.theme, false);
 
 themeToggle.addEventListener("click", () => {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", next);
-  applyTheme(next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+  applyTheme(next, true);
+});
+
+/* 1b. DROPDOWN MENUS */
+const dropdowns = document.querySelectorAll(".dropdown");
+function closeMenus(except) {
+  dropdowns.forEach((d) => {
+    if (d === except) return;
+    d.querySelector(".nav-btn").setAttribute("aria-expanded", "false");
+    d.querySelector(".menu").hidden = true;
+  });
+}
+dropdowns.forEach((d) => {
+  const btn = d.querySelector(".nav-btn");
+  const menu = d.querySelector(".menu");
+  const open = () => { closeMenus(d); btn.setAttribute("aria-expanded", "true"); menu.hidden = false; };
+  const close = () => { btn.setAttribute("aria-expanded", "false"); menu.hidden = true; };
+
+  btn.addEventListener("click", () => (menu.hidden ? open() : close()));
+  // Hover to open on devices with a real pointer
+  if (matchMedia("(hover: hover) and (min-width: 1081px)").matches) {
+    d.addEventListener("mouseenter", open);
+    d.addEventListener("mouseleave", close);
+  }
+  // Arrow-key navigation inside the menu
+  menu.addEventListener("keydown", (e) => {
+    const items = [...menu.querySelectorAll("a")];
+    const i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  btn.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); open(); menu.querySelector("a").focus(); }
+  });
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".dropdown")) closeMenus(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    const openBtn = document.querySelector('.nav-btn[aria-expanded="true"]');
+    closeMenus();
+    openBtn?.focus();
+  }
 });
 
 /* ==========================================================

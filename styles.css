@@ -306,3 +306,54 @@ section { scroll-margin-top: 96px; }
   .reveal { filter: none; transform: none; opacity: 1; }
   .motion-blur { filter: none; }
 }
+/* ---------- Theme: same brand hue in both modes, only neutrals change ---------- */
+:root, [data-theme="light"] { --link: #7F3F9C; }
+[data-theme="dark"] {
+  --brand: #9B5FB5;          /* identical brand purple in both themes */
+  --brand-text: #7F3F9C;     /* button fills: white text stays readable */
+  --brand-hover: #9B5FB5;
+  --link: #D2A5E6;           /* lighter tint of the same hue, for text on dark */
+}
+a, .nav-btn:hover, .nav-link:hover { color: var(--link); }
+.nav-btn, .nav-link { color: var(--text); }
+.btn-primary, .btn-primary:hover { color: #fff; }
+.btn-outline, .avatar, .side-link.is-active { color: var(--link); }
+.btn-sm, .btn-chip { color: var(--text); }
+.logo { color: var(--brand); }
+a.btn:hover { text-decoration: none; }
+html.theme-fade, html.theme-fade * { transition: background-color .35s, color .35s, border-color .35s !important; }
+.icon-btn[aria-pressed="true"] { border-color: var(--brand); }
+
+/* ---------- Safe reveal: hidden only if JS is running ---------- */
+.reveal { opacity: 1; transform: none; filter: none; }
+.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+.js .reveal.is-visible { opacity: 1; transform: none; filter: blur(var(--motion)); }
+
+/* ---------- Dropdown menus ---------- */
+.dropdown { position: relative; }
+.chev { display: inline-block; transition: transform .2s var(--ease); }
+.nav-btn[aria-expanded="true"] { color: var(--link); }
+.nav-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.menu {
+  position: absolute; top: calc(100% + 12px); left: -12px; z-index: 30;
+  min-width: 290px; padding: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  animation: menuIn .18s var(--ease);
+}
+.menu[hidden] { display: none; }
+.menu a {
+  display: block; padding: 10px 12px; border-radius: 8px; color: var(--text);
+  transition: background-color .15s;
+}
+.menu a:hover, .menu a:focus-visible { background: var(--brand-soft); text-decoration: none; }
+.menu strong { display: block; font-size: .95rem; font-weight: 600; }
+.menu span { display: block; font-size: .82rem; color: var(--muted); }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Keep the nav reachable on tablets and phones: wrap it onto its own row */
+@media (max-width: 1080px) {
+  .topbar { flex-wrap: wrap; row-gap: 6px; }
+  .top-nav { display: flex; order: 3; width: 100%; margin: 0; gap: 18px; }
+  .menu { position: fixed; left: var(--space); right: var(--space); top: auto; min-width: 0; margin-top: 8px; }
+}
