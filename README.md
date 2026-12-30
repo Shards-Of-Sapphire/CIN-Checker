@@ -74,4 +74,6 @@ Inputs are converted to uppercase before checking, so lowercase is accepted.
 ## Licence
 
 Add your licence here (for example MIT).
-```
+ ```
+ "## Licence", to say "This project is licensed under the MIT Licence. See LICENSE.md [blocked]." 
+ ```
