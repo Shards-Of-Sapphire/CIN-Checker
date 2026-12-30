@@ -1,4 +1,3 @@
-{
 # CIN & LLPIN Checker
 
 A lightweight, browser-based tool that validates and decodes Indian company identifiers:
@@ -78,4 +77,3 @@ Inputs are converted to uppercase before checking, so lowercase is accepted.
 ## Licence
 
 This project is licensed under the MIT Licence. See [LICENSE.md](LICENSE.md).
-}
