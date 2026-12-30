@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIN &amp; LLPIN Checker</title>
+  <meta name="description" content="Check Indian Corporate Identity Numbers (CIN) and LLP Identification Numbers (LLPIN) in your browser. Nothing leaves your machine.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>CIN &amp; LLPIN Checker</h1>
+    <p class="tagline">Paste one number per line. CINs (21 characters) and LLPINs (AAA-1234) are validated against the official MCA format. Everything runs locally — no data is sent anywhere.</p>
+  </header>
+
+  <main class="container">
+    <section class="input-section" aria-labelledby="input-label">
+      <label id="input-label" for="input" class="input-label">Paste CINs or LLPINs (one per line)</label>
+      <textarea id="input" rows="8" spellcheck="false" autocomplete="off"
+        placeholder="e.g. L17110MH1973PLC019786&#10;AAA-1234&#10;U74999DL2019PTC123456"></textarea>
+
+      <div class="button-row">
+        <button type="button" id="check-btn" class="btn btn-primary">Check numbers</button>
+        <button type="button" id="sample-btn" class="btn btn-secondary">Load sample</button>
+        <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+      </div>
+      <p class="hint">Lowercase is accepted and normalised. Blank lines are ignored. Up to <span id="max-lines">5000</span> lines are processed per run.</p>
+    </section>
+
+    <section id="summary" class="summary" aria-live="polite" hidden></section>
+    <section id="results" class="results" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>This tool checks format only. It does not confirm that a company or LLP is currently registered with the MCA. Always verify against the <a href="https://www.mca.gov.in" target="_blank" rel="noopener">MCA portal</a> for legal purposes.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
