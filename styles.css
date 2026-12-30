@@ -310,11 +310,6 @@ a.btn:hover { text-decoration: none; }
 html.theme-fade, html.theme-fade * { transition: background-color .35s, color .35s, border-color .35s !important; }
 .icon-btn[aria-pressed="true"] { border-color: var(--brand); }
 
-/* ---------- Safe reveal: hidden only if JS is running ---------- */
-.reveal { opacity: 1; transform: none; filter: none; }
-.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(18px); filter: blur(6px); }
-.js .reveal.is-visible { opacity: 1; transform: none; filter: blur(var(--motion)); }
-
 /* ---------- Dropdown menus ---------- */
 .dropdown { position: relative; }
 .chev { display: inline-block; transition: transform .2s var(--ease); }
@@ -343,3 +338,14 @@ html.theme-fade, html.theme-fade * { transition: background-color .35s, color .3
   .top-nav { display: flex; order: 3; width: 100%; margin: 0; gap: 18px; }
   .menu { position: fixed; left: var(--space); right: var(--space); top: auto; min-width: 0; margin-top: 8px; }
 }
+
+/* Content is visible by default. The animation only adds a fade-in. */
+.reveal {
+  opacity: 1;
+  animation: revealIn .7s var(--ease) both;
+}
+@keyframes revealIn {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }
