@@ -79,14 +79,6 @@ section { scroll-margin-top: 90px; }
   flex: 0 0 auto;
   margin: 0;
 }
-.top-actions .btn,
-.top-actions .icon-btn,
-.nav-btn,
-.nav-link {
-  white-space: nowrap;
-  flex: 0 0 auto;
-}
-.dropdown { position: relative; }
 
 @media (max-width: 640px) {
   .topbar { gap: 10px; padding-left: 12px; padding-right: 12px; }
@@ -215,4 +207,58 @@ main { filter: blur(var(--motion)); }   /* motion blur follows scroll speed */
   .topbar { grid-template-columns: 1fr auto; row-gap: 10px; }
   .top-nav { grid-column: 1 / -1; grid-row: 2; gap: 18px; }
   .logo img { height: 24px; max-height: 24px; }
+}
+
+/* ===== Logo spacing ===== */
+.logo { padding: 4px 12px 4px 0; margin-right: 12px; }
+
+/* ===== Free Tools button ===== */
+.nav-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 0; border-radius: 8px;
+  padding: 8px 12px; font: inherit; color: var(--text); cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.nav-btn:hover,
+.nav-btn[aria-expanded="true"] { background: var(--brand-soft); color: var(--link); }
+.nav-btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.chev { display: inline-block; transition: transform .2s var(--ease); }
+.nav-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+/* ===== Colored dropdown panel ===== */
+.dropdown { position: relative; }
+.menu {
+  position: absolute; top: calc(100% + 10px); left: 0; z-index: 50;
+  display: flex; flex-direction: column; gap: 2px;
+  min-width: 290px; padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--brand);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  animation: menuIn .18s var(--ease);
+}
+.menu[hidden] { display: none; }
+.menu a {
+  display: block; padding: 10px 12px; border-radius: 8px;
+  color: var(--text); text-decoration: none;
+  transition: background-color .15s var(--ease);
+}
+.menu a:hover,
+.menu a:focus-visible { background: var(--brand-soft); text-decoration: none; }
+.menu a strong { display: block; font-size: .95rem; font-weight: 600; color: var(--text); }
+.menu a:hover strong, .menu a:focus-visible strong { color: var(--link); }
+.menu a span { display: block; font-size: .82rem; color: var(--muted); }
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .logo { padding-right: 8px; margin-right: 6px; }
+  .menu {
+    position: fixed; left: 12px; right: 12px; top: 64px;
+    min-width: 0; max-height: calc(100vh - 80px); overflow-y: auto;
+  }
 }
