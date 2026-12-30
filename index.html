@@ -15,14 +15,18 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="ambient" aria-hidden="true"></div>
-
-  <header class="topbar">
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+  
     <a href="https://www.filesure.in/" class="logo" aria-label="Filesure home">
-      <span class="logo-mark" aria-hidden="true">FS</span><span class="logo-word">FILESURE</span>
-    </a>
+    <img
+      src="https://www.filesure.in/brand/ds-filesure-logo.png"
+      alt="Filesure"
+      height="28"
+      onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-word',textContent:'FILESURE'}))"
+    >
+  </a>
 
     <nav class="top-nav" aria-label="Primary">
       <div class="dropdown">
