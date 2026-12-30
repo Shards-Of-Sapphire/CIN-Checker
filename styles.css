@@ -147,3 +147,44 @@ main { filter: blur(var(--motion)); }   /* motion blur follows scroll speed */
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   main { filter: none; }
 }
+/* ===== Header layout fix: logo | nav | actions in one row ===== */
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+.logo { justify-self: start; min-width: 0; }
+.logo img {
+  display: block;
+  height: 28px;
+  width: auto;
+  max-width: 180px;
+  max-height: 28px;
+}
+.top-nav {
+  justify-self: start;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+}
+.top-actions {
+  justify-self: end;
+  margin-left: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+}
+.top-actions .btn { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .topbar { grid-template-columns: 1fr auto; row-gap: 10px; }
+  .top-nav { grid-column: 1 / -1; grid-row: 2; gap: 18px; }
+  .logo img { height: 24px; max-height: 24px; }
+}
