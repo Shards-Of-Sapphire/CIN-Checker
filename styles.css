@@ -229,20 +229,6 @@ section { scroll-margin-top: 96px; }
 .spotlight:hover::before { opacity: 1; }
 
 /* ==========================================================
-   MOTION BLUR
-   Blur grows with scroll speed (--motion, set in script.js).
-   Reveal transitions also blur in.
-   ========================================================== */
-.motion-blur { filter: blur(var(--motion)); will-change: filter; }
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  filter: blur(6px);
-  transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease);
-}
-.reveal.is-visible { opacity: 1; transform: none; filter: blur(var(--motion)); }
-
-/* ==========================================================
    ACTION BAR
    ========================================================== */
 .action-bar {
