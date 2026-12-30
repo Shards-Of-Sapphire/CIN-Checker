@@ -167,46 +167,55 @@ main { filter: blur(var(--motion)); }   /* motion blur follows scroll speed */
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   main { filter: none; }
 }
-/* ===== Header layout fix: logo | nav | actions in one row ===== */
-.topbar {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: nowrap;
+/* ===== Header: logo, nav and actions on one vertically centred line ===== */
+.topbar,
+[data-theme] .topbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
-.logo { justify-self: start; min-width: 0; }
-.logo img {
-  display: block;
-  height: 28px;
-  width: auto;
-  max-width: 180px;
-  max-height: 28px;
-}
-.top-nav {
-  justify-self: start;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  align-items: center;
+.topbar > * { flex: 0 0 auto; margin: 0; }
+.topbar .top-nav {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start;
   gap: 22px;
-  margin: 0;
+  order: 0;
+  width: auto !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
 }
-.top-actions {
-  justify-self: end;
-  margin-left: 0;
+.topbar .top-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px;
+  margin-left: auto !important;
+}
+.topbar .logo {
   display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
   align-items: center;
-  gap: 10px;
+  align-self: center;
+  line-height: 1;
 }
-.top-actions .btn { white-space: nowrap; }
+.topbar .logo img { display: block; height: 28px; width: auto; }
+.topbar .dropdown { display: inline-flex; align-items: center; }
+
+/* Keep the nav links and buttons vertically centred with the logo */
+.topbar .nav-btn,
+.topbar .nav-link { display: inline-flex; align-items: center; line-height: 1; }
 
 @media (max-width: 640px) {
-  .topbar { grid-template-columns: 1fr auto; row-gap: 10px; }
-  .top-nav { grid-column: 1 / -1; grid-row: 2; gap: 18px; }
-  .logo img { height: 24px; max-height: 24px; }
+  .topbar { gap: 12px; padding-left: 12px; padding-right: 12px; }
+  .topbar .top-nav { gap: 14px; }
+  .topbar .logo img { height: 22px; }
 }
 
 /* ===== Logo spacing ===== */
