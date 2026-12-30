@@ -1,3 +1,4 @@
+{
 # CIN & LLPIN Checker
 
 A lightweight, browser-based tool that validates and decodes Indian company identifiers:
@@ -6,6 +7,8 @@ A lightweight, browser-based tool that validates and decodes Indian company iden
 - **LLPIN** (LLP Identification Number): format `AAA-1234`, for Limited Liability Partnerships
 
 All checks run locally in the browser. Nothing you paste is uploaded or stored.
+
+**Live site:** deployed on Vercel at `[https://[your-project-name].vercel.app](https://cin-checker-agnlw1fx2-shards-of-sapphires-projects.vercel.app)`
 
 ## Features
 
@@ -20,27 +23,28 @@ All checks run locally in the browser. Nothing you paste is uploaded or stored.
 ## Project structure
 
 ```
-.
-├── index.html   # Page structure and content
-├── styles.css   # Theme tokens, layout, components, responsive rules
-└── app.js       # Validation logic, rendering, theme toggle, menus, scrolling
+{
+index.html   # Page structure and content
+styles.css   # Theme tokens, layout, components, responsive rules
+app.js       # Validation logic, rendering, theme toggle, menus, scrolling
+}
 ```
 
 No build step, framework or dependencies are required.
 
-## Running locally
+## Deployment
 
-Open `index.html` in a browser, or serve the folder with any static server:
+The site is hosted on Vercel as a static project, with no build command and the output directory set to the project root.
 
-```bash
-npx serve .
-# or
-python -m http.server 8000
-```
+To deploy your own copy:
 
-## Deploying
+1. Push the repository to GitHub, GitLab or Bitbucket.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Leave the framework preset as **Other** and click **Deploy**.
 
-The project is static, so it deploys to any static host (for example Vercel, Netlify or GitHub Pages). Upload the folder or connect the repository. If the deployed site asks for a login, turn off Deployment Protection in the host's project settings.
+Every push to the connected branch creates a new deployment. Pushes to the production branch update the live site.
+
+If visitors are asked to log in, turn off Deployment Protection under **Project → Settings → Deployment Protection**.
 
 ## Validation rules
 
@@ -70,3 +74,8 @@ Inputs are converted to uppercase before checking, so lowercase is accepted.
 - **Add or correct codes:** edit `STATE_CODES`, `STATE_LEGACY`, `OWNERSHIP_CODES` and `OWNERSHIP_LEGACY` at the top of `app.js`.
 - **Change colours:** edit the `--brand`, `--link` and related tokens at the top of `styles.css`. Dark mode values are in the `[data-theme="dark"]` block.
 - **Change the run limit:** edit `MAX_LINES` in `app.js`.
+
+## Licence
+
+This project is licensed under the MIT Licence. See [LICENSE.md](LICENSE.md).
+}
