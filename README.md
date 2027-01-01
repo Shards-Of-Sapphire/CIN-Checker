@@ -7,7 +7,7 @@ A lightweight, browser-based tool that validates and decodes Indian company iden
 
 All checks run locally in the browser. Nothing you paste is uploaded or stored.
 
-**Live site:** deployed on Vercel at `[https://[your-project-name].vercel.app](https://cin-checker-agnlw1fx2-shards-of-sapphires-projects.vercel.app)`
+**Live site:** deployed on Vercel at `https://cin-checker-orcin.vercel.app`
 
 ## Features
 
